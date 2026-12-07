@@ -1,160 +1,92 @@
-# 🏥 Medical Q&A Chatbot
+# 🩺 MediMate AI — Clinical & Diagnostic Assistant
 
-## 📌 Overview
-
-The **Medical Q&A Chatbot** is a specialized healthcare assistant built using **Python, Streamlit, and the MedQuAD dataset**. It helps users find answers to medical questions by retrieving the most relevant information from a structured medical knowledge base.
-
-The chatbot uses **TF-IDF retrieval** to identify the most relevant medical question-answer pairs and **Medical Entity Recognition (NER)** to extract important medical terms such as symptoms, diseases, treatments, and medicines from user queries.
+**MediMate AI** is a hybrid Retrieval-Augmented Generation (RAG) and multimodal clinical assistant built with Python, ChromaDB, LangChain, and Streamlit. It combines local vector search over verified medical Q&A records with LLM reasoning, emergency symptom triage, and vision-based medical image analysis.
 
 ---
 
-## 🚀 Features
+## ✨ Key Features
 
-- 🏥 Medical Question Answering
-- 📚 MedQuAD Dataset Integration
-- 🔍 TF-IDF Based Information Retrieval
-- 🧬 Medical Entity Recognition (NER)
-- 💊 Identification of Symptoms, Diseases, Treatments, and Medicines
-- 🎨 Interactive Streamlit Web Interface
-- ⚡ Fast and Accurate Medical Answer Retrieval
+- **Hybrid RAG Clinical Q&A:** Searches a persistent local **ChromaDB** vector store (`all-MiniLM-L6-v2` embeddings) for verified medical entries and seamlessly falls back to structured clinical LLM guidance for broader health queries.
+- **Emergency Red-Flag Triage:** Automatically screens incoming queries for critical symptoms (e.g., chest pain, severe bleeding, difficulty breathing, stroke indicators) and prioritizes urgent emergency care guidance.
+- **Multimodal Medical Image Analyzer:** Accepts uploaded clinical scans, skin condition photos, or lab report images (`JPG`, `JPEG`, `PNG`) and generates structured visual observations, clinical context, and recommended next steps.
+- **Multi-Provider LLM Support:** Auto-detects `GOOGLE_API_KEY` (Gemini) or `GROQ_API_KEY` (Llama) from `.env` with zero code changes.
+- **Polished Streamlit Interface:** Includes a **Light / Dark Mode** theme toggle, one-click sample symptom prompts, `Enter`-key form submission, session history tracking, and downloadable `.txt` consultation notes.
 
 ---
 
-## 🛠 Technologies Used
+## 📁 Project Structure
 
-- Python
-- Streamlit
-- Scikit-learn
-- Pandas
-- spaCy
-- TF-IDF Vectorizer
-- NumPy
-
----
-
-## 📂 Project Structure
-
-```
+```text
 Medical-QA-Chatbot/
-│
-├── app.py
-├── chatbot.py
-├── entity_recognition.py
-├── summarizer.py
-├── requirements.txt
-├── README.md
-├── models/
-│   ├── medical_model.pkl
-│   └── tfidf_vectorizer.pkl
-├── data/
-│   └── MedQuAD.csv
-└── report/
-    └── Medical_QA_Report.pdf
+├── .streamlit/
+│   └── config.toml            # Base Streamlit clinical color palette
+├── vector_store/
+│   └── chroma_db/             # Persistent ChromaDB HNSW vector index
+├── app.py                     # Main Streamlit web UI (Q&A + Image Analyzer)
+├── dynamic_chatbot.py         # Hybrid RAG retrieval, triage & LLM synthesis
+├── image_analyzer.py          # Multimodal vision analysis for medical images
+├── vector_database.py         # Generates embeddings & builds ChromaDB collection
+├── update_dataset.py          # Cleans & formats medical Q&A records
+├── knowledge_updater.py       # Appends new verified entries to ChromaDB
+├── check_database.py          # Inspects stored documents & record counts
+├── test_vector_database.py    # Tests vector retrieval & L2 distance scores
+├── remove_test_document.py    # Removes dummy test records from ChromaDB
+├── requirements.txt           # Project Python dependencies
+└── .gitignore                 # Excludes .env, venv/, and cache files
 ```
 
 ---
 
-## ⚙️ Installation
+## 🚀 Setup & Installation
 
-### Clone the repository
-
+### 1. Clone the Repository
 ```bash
-git clone https://github.com/Prathwikdevadiga15/Medical-QA-Chatbot.git
+git clone [https://github.com/](https://github.com/)<your-username>/<your-repo-name>.git
+cd <your-repo-name>
 ```
 
-### Move into the project directory
-
-```bash
-cd Medical-QA-Chatbot
+### 2. Create and Activate a Virtual Environment
+**Windows (PowerShell):**
+```powershell
+python -m venv venv
+.\venv\Scripts\Activate.ps1
 ```
 
-### Install dependencies
+**macOS / Linux:**
+```bash
+python3 -m venv venv
+source venv/bin/activate
+```
 
+### 3. Install Dependencies
 ```bash
 pip install -r requirements.txt
 ```
 
----
+### 4. Configure Environment Variables
+Create a `.env` file in the project root and add **either** a Gemini or Groq API key:
+```env
+GOOGLE_API_KEY=your_google_gemini_api_key_here
+# OR
+GROQ_API_KEY=your_groq_api_key_here
+```
 
-## ▶️ Run the Application
-
+### 5. Run the Application
 ```bash
 streamlit run app.py
 ```
+Open **`http://localhost:8501`** in your browser.
 
 ---
 
-## 📖 How It Works
+## 🗄️ Vector Database Utilities
 
-1. The user enters a medical question.
-2. The chatbot preprocesses the input.
-3. TF-IDF converts the question into numerical features.
-4. Cosine similarity retrieves the most relevant question from the MedQuAD dataset.
-5. Medical Entity Recognition identifies symptoms, diseases, treatments, and medicines.
-6. The chatbot displays the most relevant medical answer through the Streamlit interface.
+- **Inspect stored records:** `python check_database.py`
+- **Rebuild vector embeddings:** `python vector_database.py`
+- **Test retrieval distances:** `python test_vector_database.py`
 
 ---
 
-## 📚 Dataset
+## ⚠️ Medical Disclaimer
 
-This project uses the **MedQuAD (Medical Question Answer Answering Dataset)**, which contains thousands of medically reviewed question-answer pairs collected from trusted healthcare organizations, including:
-
-- ADAM
-- Cancer.gov
-- NIDDK
-- Drugs
-- NHLBI
-- MedlinePlus
-
-The dataset enables the chatbot to retrieve reliable answers for a wide range of medical queries.
-
----
-
-## 🧪 Example
-
-### User Question
-
-**What are the symptoms of diabetes?**
-
-### Medical Entities Detected
-
-- Disease: Diabetes
-- Symptoms
-
-### Chatbot Response
-
-Common symptoms of diabetes include increased thirst, frequent urination, fatigue, blurred vision, unexplained weight loss, and slow wound healing.
-
----
-
-## 🎯 Assignment Objectives Achieved
-
-### Task 2 – Medical Q&A Chatbot
-
-- ✅ MedQuAD Dataset Integration
-- ✅ TF-IDF Retrieval Mechanism
-- ✅ Medical Entity Recognition
-- ✅ Medical Question Answering
-- ✅ Streamlit Web Interface
-
----
-
-## 🔮 Future Improvements
-
-- Voice-based medical assistant
-- Multilingual support
-- Retrieval-Augmented Generation (RAG)
-- Integration with latest medical databases
-- Medical document question answering
-
----
-
-## 👨‍💻 Author
-
-**Prathwik H Devadiga**
-
-GitHub: https://github.com/Prathwikdevadiga15
-
----
-
-⭐ If you found this project useful, consider giving it a star.
+MediMate AI is developed for educational and informational purposes only. It does not provide medical diagnoses and is not a substitute for professional medical advice, diagnosis, or treatment from a licensed healthcare provider.
